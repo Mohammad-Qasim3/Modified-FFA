@@ -1,5 +1,5 @@
 from HHO import HHO
-from FFA_CHOBL import FFA_CHOBL
+from DE import DE
 from FFA import FFA
 import numpy
 import random
@@ -125,9 +125,9 @@ def column_sum(lst,AveIndex ):
     return [sum(i)/AveIndex for i in zip(*lst)]
 
 #Set number of VM
-n=16
+n=32
 #Set number of task
-m = 100
+m = 2000
 #Set dimensions
 Dim = math.ceil(m*math.log(n, 2))
 
@@ -141,12 +141,12 @@ ub = [100] * Dim
 ## Setting parameters
 objf = Fitness          # Objective function (Your minimum or maximum function)
 verbose = True
-Max_iter = 110
-pop_size = 50
+Max_iter = 200
+pop_size = 100
 dim=30
 
 ##Setting Average Parameters
-AvgIndex = 2
+AvgIndex = 10
 
 #Calling loop for fixed number of times.
 BP1 = 0; BP2 = 0; BP3 = 0; BP4 = 0; BP5 = 0; BP6 = 0; BP7 = 0; BP8 = 0; 
@@ -181,7 +181,7 @@ for i in range(AvgIndex):
         for j in range(m):
             temp.append(int(list_task[j]/list_VM[i]))
         ETC.append(copy.deepcopy(temp))
-        '''
+    
 
     ##Calling HGS for 8 Transfer Functions
     print("First Transfer Function for HHO")
@@ -239,11 +239,11 @@ for i in range(AvgIndex):
         BF4 = best_fit4
         BP4 = best_pos4
         BLoss4 = md4.convergence
-        '''
+        
 
-    print("First Transfer Function for FFA_OBL")
+    print("First Transfer Function for DE")
     TF = TF1
-    md5 = FFA_CHOBL(objf,lb,ub,Dim, pop_size,Max_iter, ETC, TF)
+    md5 = DE(objf,lb,ub,Dim, pop_size,Max_iter, ETC, TF)
     best_fit5=md5.best
     best_pos5=md5.bestIndividual
     #best_pos5, best_fit5, list_loss5 = md5.train()
@@ -255,9 +255,9 @@ for i in range(AvgIndex):
         BP5 = best_pos5
         BLoss5 = md5.convergence
 
-    print("Second Transfer Function for FFA_OBL")
+    print("Second Transfer Function for DE")
     TF = TF2
-    md6 = FFA_CHOBL(objf,lb,ub,Dim, pop_size,Max_iter, ETC, TF)
+    md6 = DE(objf,lb,ub,Dim, pop_size,Max_iter, ETC, TF)
     best_fit6=md6.best
     best_pos6=md6.bestIndividual
     #best_pos6, best_fit6, list_loss6 = md6.train()
@@ -269,9 +269,9 @@ for i in range(AvgIndex):
         BP6 = best_pos6
         BLoss6 = md6.convergence
 
-    print("Third Transfer Function for FFA_OBL")
+    print("Third Transfer Function for DE")
     TF = TF3
-    md7 = FFA_CHOBL(objf,lb,ub,Dim, pop_size, Max_iter, ETC, TF)
+    md7 = DE(objf,lb,ub,Dim, pop_size, Max_iter, ETC, TF)
     best_fit7=md7.best
     best_pos7=md7.bestIndividual
     #best_pos7, best_fit7, list_loss7 = md7.train()
@@ -283,9 +283,9 @@ for i in range(AvgIndex):
         BP7 = best_pos7
         BLoss7 = md7.convergence
 
-    print("Fourth Transfer Function for FFA_OBL")
+    print("Fourth Transfer Function for DE")
     TF = TF4
-    md8 = FFA_CHOBL(objf,lb,ub,Dim, pop_size,Max_iter, ETC, TF)
+    md8 = DE(objf,lb,ub,Dim, pop_size,Max_iter, ETC, TF)
     best_fit8=md8.best
     best_pos8=md8.bestIndividual
     #best_pos8, best_fit8, list_loss8 = md8.train()
@@ -368,7 +368,7 @@ for i in range(AvgIndex):
         BF13 = best_fit13
         BP13 = best_pos13
         BLoss13 = md13.convergence
-        
+        '''
 
 
 Loss1 = column_sum(Loss1, AvgIndex)
@@ -386,7 +386,6 @@ SD3 = statistics.stdev(Loss3)
 Loss4 = column_sum(Loss4, AvgIndex)
 MF4 = statistics.mean(Loss4)
 SD4 = statistics.stdev(Loss4)
-'''
 
 Loss5 = column_sum(Loss5, AvgIndex)
 MF5 = statistics.mean(Loss5)
@@ -423,17 +422,16 @@ SD12 = statistics.stdev(Loss12)
 Loss13 = column_sum(Loss13, AvgIndex)
 MF13 = statistics.mean(AF13)
 SD13 = statistics.stdev(AF13)
-
-print("128-2000")
+'''
+print("32-2000")
 print("HHO-S1", "Mean=", MF1, "SD=", SD1)
 print("HHO-S2", "Mean=", MF2, "SD=", SD2)
 print("HHO-S3", "Mean=", MF3, "SD=", SD3)
 print("HHO-S4", "Mean=", MF4, "SD=", SD4)
-'''
-print("FFA_OBL-S1", "Mean=", MF5, "SD=", SD5)
-print("FFA_OBL-S2", "Mean=", MF6, "SD=", SD6)
-print("FFA_OBL-S3", "Mean=", MF7, "SD=", SD7)
-print("FFA_OBL-S4", "Mean=", MF8, "SD=", SD8)
+print("DE-S1", "Mean=", MF5, "SD=", SD5)
+print("DE-S2", "Mean=", MF6, "SD=", SD6)
+print("DE-S3", "Mean=", MF7, "SD=", SD7)
+print("DE-S4", "Mean=", MF8, "SD=", SD8)
 print("FFA-S1", "Mean=", MF9, "SD=", SD9)
 print("FFA-S2", "Mean=", MF10, "SD=", SD10)
 print("FFA-S3", "Mean=", MF11, "SD=", SD11)
@@ -447,6 +445,10 @@ print("FFA-S4", "Mean=", MF12, "SD=", SD12)
 y = list(range(1, Max_iter+1-10))
 plt.ylabel('Makespan', fontsize=12, fontweight = 'bold')
 plt.xlabel('Generations', fontsize=12, fontweight = 'bold')
+plt.plot(y, Loss1[10:])
+plt.plot(y, Loss2[10:])
+plt.plot(y, Loss3[10:])
+plt.plot(y, Loss4[10:])
 plt.plot(y, Loss5[10:])
 plt.plot(y, Loss6[10:])
 plt.plot(y, Loss7[10:])
@@ -455,14 +457,19 @@ plt.plot(y, Loss9[10:])
 plt.plot(y, Loss10[10:])
 plt.plot(y, Loss11[10:])
 plt.plot(y, Loss12[10:])
+#plt.plot(y, Loss13[10:])
 plt.title( 'Covergence Curve', fontsize=12, fontweight = 'bold')
-plt.legend(['FFA_OBL-S1', 'FFA_OBL-S2','FFA_OBL-S3', 'FFA_OBL-S4','FFA-S1', 'FFA-S2', 'FFA-S3', 'FFA-S4'])
+plt.legend(['HHO-S1', 'HHO-S2', 'HHO-S3', 'HHO-S4','DE-S1', 'DE-S2','DE-S3', 'DE-S4','FFA-S1', 'FFA-S2', 'FFA-S3', 'FFA-S4'])
 plt.show()
 
 #Best convergence curve
 y = list(range(1, Max_iter+1-10))
 plt.ylabel('Makespan', fontsize=12, fontweight = 'bold')
 plt.xlabel('Generations', fontsize=12, fontweight = 'bold')
+plt.plot(y, list(BLoss1)[10:])
+plt.plot(y, list(BLoss2)[10:])
+plt.plot(y, list(BLoss3)[10:])
+plt.plot(y, list(BLoss4)[10:])
 plt.plot(y, list(BLoss5)[10:])
 plt.plot(y, list(BLoss6)[10:])
 plt.plot(y, list(BLoss7)[10:])
@@ -471,6 +478,7 @@ plt.plot(y, list(BLoss9)[10:])
 plt.plot(y, list(BLoss10)[10:])
 plt.plot(y, list(BLoss11)[10:])
 plt.plot(y, list(BLoss12)[10:])
+#plt.plot(y, list(BLoss13)[10:])
 plt.title( 'Best Covergence Curve', fontsize=12, fontweight = 'bold')
-plt.legend(['FFA_OBL-S1', 'FFA_OBL-S2','FFA_OBL-S3', 'FFA_OBL-S4','FFA-S1', 'FFA-S2', 'FFA-S3', 'FFA-S4'])
+plt.legend(['HHO-S1', 'HHO-S2', 'HHO-S3', 'HHO-S4','DE-S1', 'DE-S2','DE-S3', 'DE-S4','FFA-S1', 'FFA-S2', 'FFA-S3', 'FFA-S4'])
 plt.show()

@@ -7,7 +7,7 @@ from solution import solution
 # Differential Evolution (DE)
 # mutation factor = [0.5, 2]
 # crossover_ratio = [0,1]
-def DE(objf, lb, ub, Dim, pop_size , Max_iter, ETC, TF):
+def DE(objf, lb, ub, dim, pop_size , Max_iter, ETC, TF):
 
     mutation_factor = 0.5
     crossover_ratio = 0.7
@@ -15,8 +15,8 @@ def DE(objf, lb, ub, Dim, pop_size , Max_iter, ETC, TF):
 
     # convert lb, ub to array
     if not isinstance(lb, list):
-        lb = [lb for _ in range(Dim)]
-        ub = [ub for _ in range(Dim)]
+        lb = [lb for _ in range(dim)]
+        ub = [ub for _ in range(dim)]
 
     # solution
     s = solution()
@@ -30,7 +30,7 @@ def DE(objf, lb, ub, Dim, pop_size , Max_iter, ETC, TF):
 
     for p in range(pop_size):
         sol = []
-        for d in range(Dim):
+        for d in range(dim):
             d_val = random.uniform(lb[d], ub[d])
             sol.append(d_val)
 
@@ -71,7 +71,7 @@ def DE(objf, lb, ub, Dim, pop_size , Max_iter, ETC, TF):
             id_1, id_2, id_3 = random.sample(ids_except_current, 3)
 
             mutant_sol = []
-            for d in range(Dim):
+            for d in range(dim):
                 d_val = population[id_1, d] + mutation_factor * (
                     population[id_2, d] - population[id_3, d]
                 )

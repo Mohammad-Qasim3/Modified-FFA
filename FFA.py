@@ -31,7 +31,7 @@ def alpha_new(alpha, NGen):
     return alpha
 
 
-def FFA(objf, lb, ub, Dim, pop_size, Max_iter, ETC, TF):
+def FFA(objf, lb, ub, dim, pop_size, Max_iter, ETC, TF):
 
     # General parameters
 
@@ -46,16 +46,16 @@ def FFA(objf, lb, ub, Dim, pop_size, Max_iter, ETC, TF):
     betamin = 0.20  # minimum value of beta
     gamma = 1  # Absorption coefficient
     if not isinstance(lb, list):
-        lb = [lb] * Dim
+        lb = [lb] * dim
     if not isinstance(ub, list):
-        ub = [ub] * Dim
+        ub = [ub] * dim
 
     zn = numpy.ones(pop_size)
     zn.fill(float("inf"))
 
     # ns(i,:)=Lb+(Ub-Lb).*rand(1,d);
-    ns = numpy.zeros((pop_size, Dim))
-    for i in range(Dim):
+    ns = numpy.zeros((pop_size, dim))
+    for i in range(dim):
         ns[:, i] = numpy.random.uniform(0, 1, pop_size) * (ub[i] - lb[i]) + lb[i]
     Lightn = numpy.ones(pop_size)
     Lightn.fill(float("inf"))
@@ -90,25 +90,17 @@ def FFA(objf, lb, ub, Dim, pop_size, Max_iter, ETC, TF):
         # Find the current best
         nso = ns
         Lighto = Lightn
-        nbest_temp = ns[0, :]
-        Lightbest_temp = Lightn[0]
-        #print(Lightbest)
-        #print(nbest);input()
+        nbest = ns[0, :]
+        Lightbest = Lightn[0]
 
         #% For output only
-        if k == 0:
-            fbest = Lightbest = Lightbest_temp
-            nbest = nbest_temp
-        else:
-            if Lightbest_temp < fbest:
-                fbest = Lightbest = Lightbest_temp
-                nbest = nbest_temp
+        fbest = Lightbest
 
         #% Move all fireflies to the better locations
         #    [ns]=ffa_move(n,d,ns,Lightn,nso,Lighto,nbest,...
         #          Lightbest,alpha,betamin,gamma,Lb,Ub);
         scale = []
-        for b in range(Dim):
+        for b in range(dim):
             scale.append(abs(ub[b] - lb[b]))
         scale = numpy.array(scale)
         for i in range(0, pop_size):
@@ -120,7 +112,7 @@ def FFA(objf, lb, ub, Dim, pop_size, Max_iter, ETC, TF):
                 if Lightn[i] > Lighto[j]:  # Brighter and more attractive
                     beta0 = 1
                     beta = (beta0 - betamin) * math.exp(-gamma * r ** 2) + betamin
-                    tmpf = alpha * (numpy.random.rand(Dim) - 0.5) * scale
+                    tmpf = alpha * (numpy.random.rand(dim) - 0.5) * scale
                     ns[i, :] = ns[i, :] * (1 - beta) + nso[j, :] * beta + tmpf
 
         # ns=numpy.clip(ns, lb, ub)

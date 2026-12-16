@@ -17,7 +17,7 @@ from solution import solution
 import time
 
 
-def HHO(objf,lb,ub,Dim,SearchAgents_no,Max_iter, ETC, TF):
+def HHO(objf,lb,ub,dim,SearchAgents_no,Max_iter, ETC, TF):
 
    #dim=30
     #SearchAgents_no=50
@@ -27,17 +27,17 @@ def HHO(objf,lb,ub,Dim,SearchAgents_no,Max_iter, ETC, TF):
         
     
     # initialize the location and Energy of the rabbit
-    Rabbit_Location=numpy.zeros(Dim)
+    Rabbit_Location=numpy.zeros(dim)
     Rabbit_Energy=float("inf")  #change this to -inf for maximization problems
     
     if not isinstance(lb, list):
-        lb = [lb for _ in range(Dim)]
-        ub = [ub for _ in range(Dim)]
+        lb = [lb for _ in range(dim)]
+        ub = [ub for _ in range(dim)]
     lb = numpy.asarray(lb)
     ub = numpy.asarray(ub)
          
     #Initialize the locations of Harris' hawks
-    X=numpy.asarray([x*(ub-lb)+lb for x in numpy.random.uniform(0,1,(SearchAgents_no, Dim))])
+    X=numpy.asarray([x*(ub-lb)+lb for x in numpy.random.uniform(0,1,(SearchAgents_no, dim))])
     
     #Initialize convergence
     convergence_curve=numpy.zeros(Max_iter)
@@ -120,7 +120,7 @@ def HHO(objf,lb,ub,Dim,SearchAgents_no,Max_iter, ETC, TF):
                     if objf(X1, ETC, TF)< fitness: # improved move?
                         X[i,:] = X1.copy()
                     else: # hawks perform levy-based short rapid dives around the rabbit
-                        X2=Rabbit_Location-Escaping_Energy*abs(Jump_strength*Rabbit_Location-X[i,:])+numpy.multiply(numpy.random.randn(Dim),Levy(Dim))
+                        X2=Rabbit_Location-Escaping_Energy*abs(Jump_strength*Rabbit_Location-X[i,:])+numpy.multiply(numpy.random.randn(dim),Levy(dim))
                         X2 = numpy.clip(X2, lb, ub)
                         if objf(X2, ETC, TF)< fitness:
                             X[i,:] = X2.copy()
@@ -132,7 +132,7 @@ def HHO(objf,lb,ub,Dim,SearchAgents_no,Max_iter, ETC, TF):
                      if objf(X1, ETC, TF)< fitness: # improved move?
                         X[i,:] = X1.copy()
                      else: # Perform levy-based short rapid dives around the rabbit
-                         X2=Rabbit_Location-Escaping_Energy*abs(Jump_strength*Rabbit_Location-X.mean(0))+numpy.multiply(numpy.random.randn(Dim),Levy(Dim))
+                         X2=Rabbit_Location-Escaping_Energy*abs(Jump_strength*Rabbit_Location-X.mean(0))+numpy.multiply(numpy.random.randn(dim),Levy(dim))
                          X2 = numpy.clip(X2, lb, ub)
                          if objf(X2, ETC, TF)< fitness:
                             X[i,:] = X2.copy()
@@ -153,11 +153,11 @@ def HHO(objf,lb,ub,Dim,SearchAgents_no,Max_iter, ETC, TF):
     
     return s
 
-def Levy(Dim):
+def Levy(dim):
     beta=1.5
     sigma=(math.gamma(1+beta)*math.sin(math.pi*beta/2)/(math.gamma((1+beta)/2)*beta*2**((beta-1)/2)))**(1/beta) 
-    u= 0.01*numpy.random.randn(Dim)*sigma
-    v = numpy.random.randn(Dim)
+    u= 0.01*numpy.random.randn(dim)*sigma
+    v = numpy.random.randn(dim)
     zz = numpy.power(numpy.absolute(v),(1/beta))
     step = numpy.divide(u,zz)
     return step
